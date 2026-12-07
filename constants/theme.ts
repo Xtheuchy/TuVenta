@@ -1,53 +1,99 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
-
-import { Platform } from 'react-native';
-
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+// ============================================================
+//  TEMA TUVENTA — Azul + Verde · CLARO · Profesional
+// ============================================================
 
 export const Colors = {
-  light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
-  },
-  dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
-  },
+  // Azul primario
+  primary:       '#1565C0',
+  primaryLight:  '#1976D2',
+  primaryDark:   '#0D47A1',
+
+  // Verde acento (dinero, crecimiento)
+  accent:        '#00897B',
+  accentLight:   '#00A896',
+  accentDark:    '#00695C',
+
+  // Semánticos
+  success:       '#2E7D32',
+  successLight:  '#388E3C',
+  warning:       '#E65100',
+  danger:        '#C62828',
+  dangerLight:   '#D32F2F',
+  info:          '#0277BD',
+
+  // ── Fondos CLAROS ────────────────────────────────────────
+  bg:            '#F4F6FA',   // fondo general gris azulado
+  bgCard:        '#FFFFFF',   // tarjetas blancas
+  bgInput:       '#EDF1F7',   // inputs
+  bgModal:       '#FFFFFF',
+  bgHighlight:   '#E3EBF8',   // resaltados suaves
+
+  // Bordes
+  border:        '#D5E0EF',
+  borderLight:   '#E8EFF8',
+
+  // Texto oscuro sobre fondo claro
+  textPrimary:   '#0D1B2A',
+  textSecondary: '#3D5A7A',
+  textMuted:     '#7A96B0',
+
+  // Overlay
+  overlay: 'rgba(13,27,42,0.4)',
+
+  // Métodos de pago
+  efectivo: '#2E7D32',
+  tarjeta:  '#1565C0',
+  yape:     '#6A1B9A',
+} as const;
+
+export const Spacing = {
+  xs:  4,
+  sm:  8,
+  md:  16,
+  lg:  24,
+  xl:  32,
+  xxl: 48,
+} as const;
+
+export const Radius = {
+  sm:   6,
+  md:   10,
+  lg:   14,
+  xl:   20,
+  full: 999,
+} as const;
+
+export const FontSize = {
+  xs:   11,
+  sm:   13,
+  md:   15,
+  lg:   17,
+  xl:   20,
+  xxl:  26,
+  xxxl: 34,
+} as const;
+
+export const FontWeight = {
+  regular: '400' as const,
+  medium:  '500' as const,
+  semi:    '600' as const,
+  bold:    '700' as const,
+  heavy:   '800' as const,
 };
 
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    serif: "Georgia, 'Times New Roman', serif",
-    rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
-    mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
-  },
-});
+export const estadoColor: Record<string, string> = {
+  completado: Colors.successLight,
+  anulado:    Colors.dangerLight,
+};
+
+export const metodoPagoColor: Record<string, string> = {
+  efectivo: Colors.efectivo,
+  tarjeta:  Colors.tarjeta,
+  yape:     Colors.yape,
+};
+
+export const metodoPagoLabel: Record<string, string> = {
+  efectivo: 'Efectivo',
+  tarjeta:  'Tarjeta',
+  yape:     'Yape',
+};
